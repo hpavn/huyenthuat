@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>H.P.A Huyền Thuật</title>
+
+  <!-- Cấu hình hiển thị như App thật trên iPhone / iPad -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="H.P.A Huyền Thuật">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+
+  <!-- Cấu hình hiển thị như App thật trên Android & Trình duyệt -->
+  <meta name="theme-color" content="#0E2448">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FAF7F2;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #FAF7F2;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    #splash img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(14, 36, 72, 0.22);
+      margin-bottom: 14px;
+    }
+    #splash .t {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2B4662;
+      letter-spacing: 0.02em;
+    }
+    #splash .s {
+      font-size: 12px;
+      color: #8B929A;
+      margin-top: 4px;
+    }
+    iframe#appFrame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #FAF7F2;
+    }
+    #setupNotice {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #FAF7F2;
+      padding: 28px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #222831;
+    }
+    #setupNotice code {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #EEF3F7;
+      color: #2B4662;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Màn hình chờ hiện Logo H.P.A trong lúc tải Google Apps Script -->
+  <div id="splash">
+    <img src="icon-192.png" alt="Logo H.P.A">
+    <div class="t">Thế Giới Huyền Thuật</div>
+    <div class="s">Đang mở Nhật Kí Thực Hành...</div>
+  </div>
+
+  <!-- Thông báo nếu bạn quên dán link Google Apps Script -->
+  <div id="setupNotice">
+    <img src="icon-192.png" width="76" height="76" style="border-radius:50%;margin-bottom:12px" alt="H.P.A">
+    <h3 style="color:#2B4662;margin-bottom:8px">Chưa dán link Google Apps Script</h3>
+    <p style="font-size:13.5px;color:#545D66;max-width:340px;line-height:1.6">
+      Hãy mở file <b>index.html</b>, thay dòng <code>DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY</code> bằng đường link <b>/exec</b> của bạn rồi tải lại lên Netlify/GitHub nhé!
+    </p>
+  </div>
+
+  <iframe id="appFrame" allow="clipboard-write; web-share" allowfullscreen></iframe>
+
+  <script>
+    // =========================================================================
+    // BƯỚC DUY NHẤT BẠN CẦN SỬA:
+    // Thay dòng bên dưới bằng đường link Web App Google Apps Script của bạn
+    // (đường link có dạng: https://script.google.com/macros/s/.../exec)
+    // =========================================================================
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyBNmqQNXjqeDd0USoUL6Hgve933N_87RtGm9T53oNeSrBbJN5PzrKl_q4IQOpTGUMwWg/exec";
+
+    const frame = document.getElementById("appFrame");
+    const splash = document.getElementById("splash");
+    const notice = document.getElementById("setupNotice");
+
+    if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.indexOf("http") !== 0) {
+      splash.classList.add("hide");
+      notice.style.display = "flex";
+    } else {
+      frame.src = GAS_WEB_APP_URL;
+      frame.addEventListener("load", function () {
+        setTimeout(function () { splash.classList.add("hide"); }, 250);
+      });
+      // Dự phòng ẩn màn hình chờ sau 3.5 giây nếu mạng chậm
+      setTimeout(function () { splash.classList.add("hide"); }, 3500);
+    }
+  </script>
+</body>
+</html>
